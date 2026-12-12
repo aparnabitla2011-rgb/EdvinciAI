@@ -7,17 +7,18 @@ app = FastAPI(
     description="AI-powered scenario-based adaptive learning platform",
     version="1.0.0"
 )
-
-# Allow the Next.js frontend to communicate with FastAPI.
+# Allow local and deployed Next.js frontend.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "https://edvinci-ai.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
 @app.get("/")
 def home():
     return {
