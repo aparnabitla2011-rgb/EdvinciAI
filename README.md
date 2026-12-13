@@ -1,263 +1,221 @@
 # Edvinci AI
 
-**Can you use what you learn when the situation changes?**
+**Learn it. Understand it. Apply it.**
 
-Edvinci AI is an AI-powered learning and assessment platform designed to help college students move beyond memorisation and develop the ability to apply concepts in unfamiliar situations.
+Edvinci AI is an AI-powered learning platform designed to help college
+students move beyond memorizing textbook answers and build the ability
+to apply concepts in unfamiliar situations.
 
-Instead of testing students only with conventional questions, Edvinci AI uses paired scenario-based assessments to evaluate whether students can transfer their understanding from a familiar problem to a new context.
+Instead of acting only as a chatbot, Edvinci AI combines an academic
+tutor with scenario-based assessments that examine whether a student can
+transfer what they have learned to a new context.
+
+## Problem
+
+Students may be able to answer familiar textbook questions but struggle
+when the same concept appears in a real-world or unfamiliar situation.
+Traditional practice often focuses on recalling information rather than
+checking whether students can apply their understanding.
+
+## Solution
+
+Edvinci AI supports students through two connected learning experiences:
+
+1.  **AI Tutor:** Students can ask academic questions, receive
+    explanations and examples, and use their study material as context.
+2.  **Concept-transfer assessment:** Students answer a familiar academic
+    case and an unfamiliar scenario based on the same underlying
+    concept. Their responses are evaluated to help identify gaps between
+    knowing a concept and applying it.
 
 ## Key Features
 
-### 1. AI Learning Tutor
-- Ask academic questions and receive AI-generated explanations.
-- Continue conversations with contextual follow-up questions.
-- Supports English and Hindi.
-- Upload PDF study materials and ask questions based on their content.
+-   **AI academic tutor:** Ask questions about academic concepts and
+    receive explanations with practical examples.
+-   **Study-material support:** Upload a PDF and ask questions using its
+    content as reference.
+-   **General knowledge support:** Ask questions even when no study
+    material has been uploaded.
+-   **Scenario-based assessment:** Practice with familiar and unfamiliar
+    cases designed around the same concept.
+-   **Structured evaluation:** Responses are assessed across four
+    dimensions:
+    -   Concept understanding
+    -   Reasoning
+    -   Application
+    -   Accuracy
+-   **Feedback and improvement:** Receive scores, explanations,
+    misconception feedback, and suggestions for improvement.
+-   **Assessment history:** Review previously completed assessments.
+-   **Progress tracking:** View assessment performance and
+    concept-transfer progress.
+-   **Student accounts:** Register and log in to access the learning
+    experience.
 
-### 2. PDF-Based Learning
-- Upload PDF study materials.
-- Extract text from uploaded documents.
-- Use the uploaded material as context for AI Tutor responses.
-- Generate assessments based on uploaded study material.
+> Language selection for English and Hindi is available in the
+> interface. End-to-end Hindi response quality should be tested before
+> describing it as fully validated bilingual support.
 
-### 3. Paired Concept Transfer Assessment
-The central feature of Edvinci AI.
+## How It Works
 
-Each assessment contains two scenarios:
+1.  Register or log in to Edvinci AI.
+2.  Open the Learn section.
+3.  Ask a question directly, or upload a PDF and ask questions about its
+    content.
+4.  Review the tutor's explanation and ask follow-up questions.
+5.  Move to the assessment experience.
+6.  Answer the familiar and unfamiliar scenario questions.
+7.  Review the evaluation, feedback, assessment history, and progress.
 
-- **Case A – Familiar Context:** Tests understanding of a concept in a familiar situation.
-- **Case B – Unfamiliar Context:** Tests whether the student can apply the same concept in a different situation.
+## Assessment Approach
 
-The AI evaluator analyses both answers and evaluates:
-- Concept understanding
-- Reasoning
-- Application
-- Accuracy
+The central idea behind Edvinci AI is **concept transfer**.
 
-Each dimension is scored out of 25, giving a total score out of 100 for each case.
+A student is not evaluated only on whether they can repeat a definition
+or solve a familiar question. The assessment compares performance across
+two contexts:
 
-The platform also calculates the **Transfer Gap**, which represents the difference between the Case A and Case B scores.
+-   **Case A --- Familiar context:** An academic or classroom-style
+    question.
+-   **Case B --- Unfamiliar context:** A realistic scenario that
+    requires applying the same underlying concept in a different
+    situation.
 
-### 4. AI-Powered Feedback
-Students receive:
-- Evaluation of their answers.
-- Explanations of their scores.
-- Identification of misconceptions.
-- Suggestions for improvement.
+Each response is evaluated using four dimensions, each contributing up
+to 25 points:
 
-### 5. Assessment History
-- View previously completed assessments.
-- Review previous answers and feedback.
-- Access saved assessment results.
+  Evaluation dimension      Maximum score
+  ----------------------- ---------------
+  Concept understanding                25
+  Reasoning                            25
+  Application                          25
+  Accuracy                             25
+  **Total**                       **100**
 
-### 6. Progress Tracking
-- View completed and in-progress assessments.
-- Track average Case A and Case B scores.
-- Monitor the average transfer gap.
-- View overall assessment performance.
+The assessment feedback is intended to help students understand not only
+their score, but also where their reasoning or application needs
+improvement.
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | Next.js, React, TypeScript |
-| Backend | Python, FastAPI |
-| Database | MySQL |
-| AI Integration | LLM API integration |
-| PDF Processing | PyPDF |
-| Authentication | Token-based authentication |
+  Layer                 Technology
+  --------------------- -----------------------------------
+  Frontend              Next.js, React, TypeScript
+  Backend               Python, FastAPI
+  Database              MySQL-compatible cloud database
+  AI integration        Gemini, Groq, and OpenRouter APIs
+  PDF processing        pypdf
+  Frontend deployment   Vercel
+  Backend deployment    Render
+  Source control        Git and GitHub
 
-## Project Structure
+## Live Application
 
-```text
-EdvinciAI/
-│
-├── ai/
-│   ├── llm_client.py
-│   ├── question_generator.py
-│   └── __init__.py
-│
-├── backend/
-│   ├── main.py
-│   └── routes/
-│       ├── assessment.py
-│       ├── auth.py
-│       └── learn.py
-│
-├── database/
-│   └── db.py
-│
-├── frontend/
-│   ├── app/
-│   │   ├── assessments/
-│   │   ├── assessment-history/
-│   │   ├── learn/
-│   │   └── page.tsx
-│   ├── package.json
-│   └── ...
-│
-├── utils/
-│   ├── auth.py
-│   └── scoring.py
-│
-├── test_question_generator.py
-├── .env.example
-├── .gitignore
-└── README.md
-```
+-   **Live website:** https://edvinci-ai.vercel.app
+-   **GitHub repository:**
+    https://github.com/aparnabitla2011-rgb/EdvinciAI
 
-## Installation and Setup
+## Local Setup
 
 ### Prerequisites
 
-Install the following:
+-   Python
+-   Node.js and npm
+-   A MySQL-compatible database
+-   API keys for the AI providers configured by the project
 
-- Python
-- Node.js and npm
-- MySQL Server
-- Git
+### 1. Clone the repository
 
-### 1. Clone the Repository
-
-```bash
+``` bash
 git clone https://github.com/aparnabitla2011-rgb/EdvinciAI.git
-```
-
-Navigate into the project:
-
-```bash
 cd EdvinciAI
 ```
 
-### 2. Backend Setup
+### 2. Configure the backend
 
-Create a virtual environment:
+Create and activate a Python virtual environment:
 
-```bash
+``` bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+On Windows:
 
-```cmd
-.venv\Scripts\activate.bat
+``` bash
+.venv\Scripts\activate
 ```
 
-Install Python dependencies:
+Install backend dependencies:
 
-```bash
-python -m pip install -r requirements.txt
+``` bash
+pip install -r requirements.txt
 ```
 
-### 3. Database Setup
+Create a `.env` file using the environment variable names expected by
+the backend configuration. Do not commit API keys, database passwords,
+or other secrets.
 
-Make sure your MySQL server is running.
+Start the backend from the repository root:
 
-Create the database configured for your project:
-
-```sql
-CREATE DATABASE your_database_name;
+``` bash
+uvicorn backend.main:app --reload
 ```
 
-Configure the MySQL connection settings in your local `.env` file.
+The API should be available at:
 
-The application uses these database configuration fields:
-
-```env
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_USER=your_mysql_username
-MYSQL_PASSWORD=your_mysql_password
-MYSQL_DATABASE=your_database_name
-```
-
-Use the actual database name and credentials configured on your machine.
-
-### 4. Environment Configuration
-
-Create your local `.env` file using `.env.example` as a reference.
-
-Configure the authentication secret and the AI provider credentials required by `ai/llm_client.py`.
-
-**Important:** Never commit `.env` files, passwords, authentication secrets, or API keys to GitHub.
-
-### 5. Start the Backend
-
-From the project root:
-
-```bash
-python -m uvicorn backend.main:app --reload
-```
-
-Backend API:
-
-```text
+``` text
 http://127.0.0.1:8000
 ```
 
-API documentation:
+### 3. Configure the frontend
 
-```text
-http://127.0.0.1:8000/docs
-```
+Open a second terminal:
 
-### 6. Frontend Setup
-
-Open another terminal:
-
-```bash
+``` bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Start the development server:
+Create the frontend environment configuration and set the backend URL:
 
-```bash
+``` env
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
+
+``` bash
 npm run dev
 ```
 
-Frontend:
+Open the local URL printed by Next.js in the terminal (commonly
+`http://localhost:3000`).
 
-```text
-http://localhost:3000
-```
+## Deployment
 
-## How Edvinci AI Works
+The project uses separate deployments:
 
-1. **Learn:** Students enter a topic or upload study material.
-2. **Understand:** The AI Tutor explains concepts and answers questions.
-3. **Apply:** Students attempt a familiar scenario.
-4. **Transfer:** Students solve a new scenario based on the same underlying concept.
-5. **Evaluate:** AI evaluates both answers using a structured rubric.
-6. **Improve:** Students receive feedback and can track their progress.
+-   The frontend is deployed on Vercel.
+-   The backend is deployed on Render.
 
-## Core Innovation
+The production frontend must be configured with the deployed backend URL
+through its environment variables. Automatic deployment is configured
+from the GitHub `main` branch.
 
-Traditional assessments often measure whether students can recall information or solve familiar textbook problems.
+## Current Scope and Limitations
 
-Edvinci AI focuses on a different question:
+-   Tutor answers depend on the availability and configuration of the
+    connected AI providers.
+-   PDF question answering uses the uploaded document as context; this
+    README does not claim a full vector-database retrieval-augmented
+    generation (RAG) pipeline.
+-   English and Hindi are selectable in the interface, but Hindi
+    behavior should be validated with real test prompts.
+-   AI-generated scores and feedback are intended as learning guidance,
+    not as formal academic grading.
 
-**Can a student apply the same concept when the situation changes?**
+## Project Goal
 
-By comparing performance across familiar and unfamiliar scenarios, Edvinci AI aims to make conceptual understanding and knowledge transfer more visible.
+Edvinci AI aims to help students answer a more meaningful question:
 
-## Target Users
-
-College students who want to:
-- Strengthen conceptual understanding.
-- Practise real-world problem-solving.
-- Identify gaps in their reasoning.
-- Improve their ability to apply academic knowledge.
-
-## Current Scope
-
-Edvinci AI is a hackathon prototype focused on AI-assisted learning, paired concept-transfer assessments, automated feedback, assessment history, and progress tracking.
-
-## Repository
-
-GitHub: https://github.com/aparnabitla2011-rgb/EdvinciAI
+**Can you use what you learn when the situation changes?**
