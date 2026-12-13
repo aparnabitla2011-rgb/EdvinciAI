@@ -6,83 +6,59 @@ Edvinci AI is an AI-powered learning platform designed to help college
 students move beyond memorizing textbook answers and build the ability
 to apply concepts in unfamiliar situations.
 
-Instead of acting only as a chatbot, Edvinci AI combines an academic
-tutor with scenario-based assessments that examine whether a student can
-transfer what they have learned to a new context.
+Its central idea is **concept transfer**: checking whether a student can
+use a learned concept when the context changes.
 
-## Problem
+## The Problem
 
 Students may be able to answer familiar textbook questions but struggle
-when the same concept appears in a real-world or unfamiliar situation.
-Traditional practice often focuses on recalling information rather than
-checking whether students can apply their understanding.
+when the same concept appears in an unfamiliar or realistic situation.
+Practice that focuses only on recalling information may not reveal
+whether a student can apply what they have learned.
 
-## Solution
+## The Solution
 
-Edvinci AI supports students through two connected learning experiences:
+Edvinci AI combines an AI academic tutor with scenario-based
+assessments.
 
-1.  **AI Tutor:** Students can ask academic questions, receive
-    explanations and examples, and use their study material as context.
-2.  **Concept-transfer assessment:** Students answer a familiar academic
-    case and an unfamiliar scenario based on the same underlying
-    concept. Their responses are evaluated to help identify gaps between
-    knowing a concept and applying it.
+-   The tutor helps students understand academic concepts and ask
+    follow-up questions.
+-   Students can provide study material or ask questions without
+    uploading material.
+-   The assessment experience is designed to evaluate understanding in
+    both familiar and unfamiliar contexts.
 
-## Key Features
+## Implemented Features
 
--   **AI academic tutor:** Ask questions about academic concepts and
-    receive explanations with practical examples.
--   **Study-material support:** Upload a PDF and ask questions using its
-    content as reference.
--   **General knowledge support:** Ask questions even when no study
-    material has been uploaded.
--   **Scenario-based assessment:** Practice with familiar and unfamiliar
-    cases designed around the same concept.
--   **Structured evaluation:** Responses are assessed across four
-    dimensions:
-    -   Concept understanding
-    -   Reasoning
-    -   Application
-    -   Accuracy
--   **Feedback and improvement:** Receive scores, explanations,
-    misconception feedback, and suggestions for improvement.
--   **Assessment history:** Review previously completed assessments.
--   **Progress tracking:** View assessment performance and
-    concept-transfer progress.
--   **Student accounts:** Register and log in to access the learning
-    experience.
+The following features are part of the current application:
 
-> Language selection for English and Hindi is available in the
-> interface. End-to-end Hindi response quality should be tested before
-> describing it as fully validated bilingual support.
+### 1. AI Academic Tutor
 
-## How It Works
+-   Students can ask academic questions and receive explanations with
+    examples.
+-   The tutor can answer general academic questions when no study
+    material is uploaded.
+-   Students can ask follow-up questions within a conversation.
 
-1.  Register or log in to Edvinci AI.
-2.  Open the Learn section.
-3.  Ask a question directly, or upload a PDF and ask questions about its
-    content.
-4.  Review the tutor's explanation and ask follow-up questions.
-5.  Move to the assessment experience.
-6.  Answer the familiar and unfamiliar scenario questions.
-7.  Review the evaluation, feedback, assessment history, and progress.
+### 2. PDF Study-Material Support
 
-## Assessment Approach
+-   Students can upload PDF study material.
+-   They can ask questions using the uploaded document as reference.
+-   The tutor is instructed to prioritize the document when relevant and
+    to say when requested information is not present.
 
-The central idea behind Edvinci AI is **concept transfer**.
+### 3. Scenario-Based Assessment
 
-A student is not evaluated only on whether they can repeat a definition
-or solve a familiar question. The assessment compares performance across
-two contexts:
+-   Assessment generation and evaluation are implemented.
+-   The assessment approach uses familiar and unfamiliar contexts to
+    examine application of a concept.
+-   The goal is to identify whether students can transfer understanding
+    beyond a familiar textbook-style question.
 
--   **Case A --- Familiar context:** An academic or classroom-style
-    question.
--   **Case B --- Unfamiliar context:** A realistic scenario that
-    requires applying the same underlying concept in a different
-    situation.
+### 4. Structured Evaluation and Feedback
 
-Each response is evaluated using four dimensions, each contributing up
-to 25 points:
+Assessment responses are evaluated across four dimensions, each
+contributing up to 25 points:
 
   Evaluation dimension      Maximum score
   ----------------------- ---------------
@@ -92,9 +68,44 @@ to 25 points:
   Accuracy                             25
   **Total**                       **100**
 
-The assessment feedback is intended to help students understand not only
-their score, but also where their reasoning or application needs
-improvement.
+The assessment experience provides scores and feedback intended to help
+students identify areas for improvement.
+
+### 5. Assessment History and Progress
+
+-   Students can view previous assessment records.
+-   A progress page summarizes assessment performance.
+
+### 6. Student Accounts
+
+-   Student registration and login are implemented.
+-   The application uses authenticated access for student features.
+
+## How It Works
+
+1.  Register or log in.
+2.  Open the Learn section.
+3.  Ask an academic question directly, or upload a PDF and ask questions
+    about its content.
+4.  Ask follow-up questions to clarify the explanation.
+5.  Open the assessment experience.
+6.  Complete the generated assessment.
+7.  Review the evaluation, feedback, history, and progress.
+
+## Concept-Transfer Assessment
+
+The central learning approach is **concept transfer**.
+
+The assessment is designed around two contexts involving the same
+underlying concept:
+
+-   **Familiar context:** An academic or classroom-style question.
+-   **Unfamiliar context:** A realistic or less familiar scenario
+    requiring the student to apply the same concept in a different
+    situation.
+
+The purpose is to look beyond recall and examine how students reason and
+apply what they know.
 
 ## Technology Stack
 
@@ -109,7 +120,45 @@ improvement.
   Backend deployment    Render
   Source control        Git and GitHub
 
-## Live Application
+## Features Not Yet Implemented or Not Yet Verified
+
+The following items should not be considered available features in the
+current version:
+
+-   **Voice-based answers:** Voice input and voice-based answer
+    submission are not implemented.
+-   **DOC/DOCX upload:** The current study-material upload supports PDF;
+    Word document upload is not implemented.
+-   **Full RAG pipeline:** The project does not currently implement a
+    complete retrieval-augmented generation pipeline using document
+    chunking, embeddings, and vector-database retrieval.
+-   **Weekly real-world problem challenges:** A recurring weekly
+    challenge system is not implemented.
+-   **Weekly leaderboard:** A leaderboard for weekly challenge solutions
+    is not implemented.
+-   **Verified bilingual tutoring:** English and Hindi can be selected
+    in the interface, but end-to-end Hindi response quality has not yet
+    been validated. Hindi support should therefore not be treated as
+    fully verified.
+
+## Future Scope
+
+Potential improvements include:
+
+-   Voice-based question and answer interaction.
+-   Support for additional study-material formats such as DOC and DOCX.
+-   A complete RAG pipeline for more targeted retrieval from larger
+    study materials.
+-   Weekly real-world problem challenges.
+-   A leaderboard based on challenge performance.
+-   End-to-end testing and improvement of Hindi tutoring.
+-   Further improvements to assessment personalization and learning
+    analytics.
+
+These are future possibilities, not claims about the current
+implementation.
+
+## Live Application and Source Code
 
 -   **Live website:** https://edvinci-ai.vercel.app
 -   **GitHub repository:**
@@ -122,7 +171,7 @@ improvement.
 -   Python
 -   Node.js and npm
 -   A MySQL-compatible database
--   API keys for the AI providers configured by the project
+-   API keys for the AI providers configured by the backend
 
 ### 1. Clone the repository
 
@@ -131,9 +180,9 @@ git clone https://github.com/aparnabitla2011-rgb/EdvinciAI.git
 cd EdvinciAI
 ```
 
-### 2. Configure the backend
+### 2. Set up the backend
 
-Create and activate a Python virtual environment:
+Create and activate a virtual environment:
 
 ``` bash
 python -m venv .venv
@@ -145,15 +194,15 @@ On Windows:
 .venv\Scripts\activate
 ```
 
-Install backend dependencies:
+Install the backend dependencies:
 
 ``` bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file using the environment variable names expected by
-the backend configuration. Do not commit API keys, database passwords,
-or other secrets.
+Configure the environment variables expected by the backend in a local
+`.env` file. Do not commit API keys, database passwords, or other
+secrets.
 
 Start the backend from the repository root:
 
@@ -167,7 +216,7 @@ The API should be available at:
 http://127.0.0.1:8000
 ```
 
-### 3. Configure the frontend
+### 3. Set up the frontend
 
 Open a second terminal:
 
@@ -176,7 +225,7 @@ cd frontend
 npm install
 ```
 
-Create the frontend environment configuration and set the backend URL:
+Configure the frontend environment variable to point to the backend:
 
 ``` env
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
@@ -188,31 +237,30 @@ Start the frontend:
 npm run dev
 ```
 
-Open the local URL printed by Next.js in the terminal (commonly
-`http://localhost:3000`).
+Open the local URL printed by Next.js in the terminal.
 
 ## Deployment
 
-The project uses separate deployments:
+The application uses separate deployments:
 
 -   The frontend is deployed on Vercel.
 -   The backend is deployed on Render.
+-   GitHub is used for source control, with deployment configured from
+    the `main` branch.
 
-The production frontend must be configured with the deployed backend URL
-through its environment variables. Automatic deployment is configured
-from the GitHub `main` branch.
+The deployed frontend must use the deployed backend URL through its
+environment configuration.
 
-## Current Scope and Limitations
+## Limitations
 
--   Tutor answers depend on the availability and configuration of the
+-   Tutor responses depend on the availability and configuration of the
     connected AI providers.
--   PDF question answering uses the uploaded document as context; this
-    README does not claim a full vector-database retrieval-augmented
-    generation (RAG) pipeline.
--   English and Hindi are selectable in the interface, but Hindi
-    behavior should be validated with real test prompts.
 -   AI-generated scores and feedback are intended as learning guidance,
-    not as formal academic grading.
+    not formal academic grading.
+-   PDF-based context support should not be described as a complete
+    vector-search RAG system.
+-   Hindi response quality requires end-to-end validation before it can
+    be claimed as fully supported.
 
 ## Project Goal
 
