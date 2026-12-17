@@ -7,20 +7,27 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+
 def get_connection():
-    """
-    Establish and return a connection to the Edvinci AI MySQL database.
-    """
+    """Connect to the V2 TiDB Cloud database."""
 
     connection = mysql.connector.connect(
-        host=os.getenv("MYSQL_HOST", "localhost"),
-        port=int(os.getenv("MYSQL_PORT", "3306")),
+        host=os.getenv("MYSQL_HOST"),
+        port=int(os.getenv("MYSQL_PORT", "4000")),
         user=os.getenv("MYSQL_USER"),
         password=os.getenv("MYSQL_PASSWORD"),
-        database=os.getenv("MYSQL_DATABASE", "edvinci_ai")
+        database=os.getenv("MYSQL_DATABASE", "edvinci_ai_v2"),
+        ssl_ca=os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "isrgrootx1.pem"
+),
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        use_pure=True
     )
 
     return connection
+
 
 
 def create_students_table():
