@@ -151,9 +151,9 @@ def generate_response(prompt: str) -> str:
     """
 
     providers = [
-        ("OpenRouter", generate_with_openrouter),
         ("Gemini", generate_with_gemini),
         ("Groq", generate_with_groq),
+        ("OpenRouter", generate_with_openrouter)
     ]
 
     errors = []
