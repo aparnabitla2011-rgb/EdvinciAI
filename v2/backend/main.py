@@ -14,7 +14,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://localhost:3001",
-        "https://edvinci-ai.vercel.app",
+        "https://self-learning-49j5.onrender.com/",
     ],
     allow_credentials=True,
     allow_methods=["*"],
